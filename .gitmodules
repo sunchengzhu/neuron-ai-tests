@@ -1,0 +1,4 @@
+[submodule "source/neuron"]
+	path = source/neuron
+	url = https://github.com/nervosnetwork/neuron.git
+	branch = develop

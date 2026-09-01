@@ -1,0 +1,43 @@
+name: Test map
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - ".github/workflows/test-map.yml"
+      - "AGENTS.md"
+      - "reviews/**"
+      - "scripts/check_test_map.py"
+      - "suites/**"
+      - "templates/**"
+  pull_request:
+    paths:
+      - ".github/workflows/test-map.yml"
+      - "AGENTS.md"
+      - "reviews/**"
+      - "scripts/check_test_map.py"
+      - "suites/**"
+      - "templates/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: "${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}"
+  cancel-in-progress: true
+
+jobs:
+  mapping:
+    name: Check TEST-MAP references
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v6
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+      - name: Check TEST-MAP references
+        run: python scripts/check_test_map.py --root .
