@@ -16,7 +16,10 @@ jest.mock('@wallet/src/utils/logger', () => ({
   warn: jest.fn(),
   transports: { file: { getFile: () => ({ path: require('path').join(mockProfile, 'main.log') }) } },
 }))
-jest.mock('@wallet/src/block-sync-renderer', () => ({ resetSyncTaskQueue: { asyncPush: jest.fn() } }))
+jest.mock('@wallet/src/block-sync-renderer', () => ({
+  resetSyncTaskQueue: { asyncPush: jest.fn() },
+  switchToNetwork: jest.fn(),
+}))
 jest.mock('@wallet/src/utils/redist-check', () => async () => true)
 jest.mock('child_process', () => ({
   ...jest.requireActual('child_process'),
@@ -25,13 +28,20 @@ jest.mock('child_process', () => ({
     throw new Error('Unexpected worker')
   },
 }))
+const mockBusyPorts = new Set<number>()
+const mockPortAttempts: number[] = []
+export { mockBusyPorts as busyPorts, mockPortAttempts as portAttempts }
+
 jest.mock('net', () => ({
   ...jest.requireActual('net'),
   Socket: class extends require('events').EventEmitter {
     setTimeout() {}
-    connect() {
-      this.emit('error')
-    } // all candidate ports are free
+    connect(port: number, _host: string, onConnect: () => void) {
+      mockPortAttempts.push(port)
+      if (mockBusyPorts.has(port)) onConnect()
+      else this.emit('error')
+    }
+    end() {}
     destroy() {}
   },
 }))

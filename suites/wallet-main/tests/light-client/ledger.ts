@@ -38,5 +38,5 @@ export async function importLedger() {
   expect(wallet.isHardware()).toBe(true)
   expect(wallets.getCurrent().result?.id).toBe(wallet.id)
   expect((await wallet.getAllAddresses())[0].address).toMatch(/^ckb1/)
-  return { device, open, close, send }
+  return { device, open, close, send, wallet }
 }
