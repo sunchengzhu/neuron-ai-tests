@@ -1,0 +1,27 @@
+{
+  "extends": "../../source/neuron/packages/neuron-wallet/tsconfig.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "incremental": false,
+    "strictFunctionTypes": true,
+    "jsx": "react",
+    "baseUrl": "../../source/neuron",
+    "typeRoots": ["../../source/neuron/node_modules/@types"],
+    "paths": {
+      "src/*": ["packages/neuron-wallet/src/*"],
+      "@wallet/*": ["packages/neuron-wallet/*"],
+      "@ui/*": ["packages/neuron-ui/src/*"],
+      "*": [
+        "packages/neuron-wallet/node_modules/*",
+        "node_modules/*",
+        "node_modules/@types/*",
+        "packages/neuron-ui/src/*"
+      ]
+    }
+  },
+  "include": [
+    "tests",
+    "../../source/neuron/packages/neuron-wallet/src/**/*.d.ts",
+    "../../source/neuron/packages/neuron-ui/src/types/**/*.d.ts"
+  ]
+}
